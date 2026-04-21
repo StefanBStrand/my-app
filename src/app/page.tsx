@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 export default function Home() {
     const [message, setMessage] = useState("Loading...");
 
+    // useEffect just to fetch the path health.
     useEffect(() => {
         const fetchHealth = async () => {
             try {
@@ -20,11 +21,11 @@ export default function Home() {
         };
 
         fetchHealth();
-    });
+    }, []);
 
     return (
         <main>
-            <h1>Frontend talking to backend</h1>
+            <h1 className="text-xl">Frontend talking to backend</h1>
             <p>{message}</p>
         </main>
     );
